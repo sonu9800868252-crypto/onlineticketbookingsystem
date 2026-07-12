@@ -10,7 +10,6 @@ const NavBar = () => {
     const baseLinks = [
         { name: 'Home', link: '/' },
         { name: 'All Tickets', link: '/tickets' },
-        { name: 'About', link: '/about' },
         { name: 'Contact', link: '/contact' }
     ];
 
@@ -43,7 +42,13 @@ const NavBar = () => {
                             </li>
                         ))
                     }
-                    <li className="w-full md:w-auto mt-2 md:mt-0">
+                    <li className="w-full md:w-auto mt-2 md:mt-0 flex flex-col md:flex-row gap-2 md:items-center">
+                        <Link
+                            to="/about"
+                            className="w-full block text-center md:w-auto border border-white text-white px-4 py-2 rounded hover:bg-white hover:text-[#01602a] transition-all duration-300 font-semibold"
+                        >
+                            About
+                        </Link>
                         {
                             user ? <button
                                 type="button"

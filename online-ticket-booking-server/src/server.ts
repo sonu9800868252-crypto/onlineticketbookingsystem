@@ -2,17 +2,24 @@ import mongoose from "mongoose";
 import app from "./app";
 import { config } from "./config";
 
-const server = async () => {
-    try{
+const connectDB = async () => {
+    if (mongoose.connection.readyState >= 1) return;
+    try {
+        console.log("Connecting to database...");
         await mongoose.connect(`${config.dbUrl}`);
+        console.log("Database connection successful");
     }
-    catch(error){
-        console.log("Database connection failed");
+    catch (error) {
+        console.log("Database connection failed", error);
     }
 }
 
-server();
+connectDB();
 
-app.listen(`${config.port}`, () => {
-    console.log(`Server is running on port ${config.port}`);
-})
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    app.listen(`${config.port}`, () => {
+        console.log(`Server is running on port ${config.port}`);
+    })
+}
+
+export default app;
